@@ -2,6 +2,8 @@ import coffeeOrderVideo from 'src/assets/video/coffeeOrder.mp4';
 import cineAiVideo from 'src/assets/video/cineAI.mp4';
 import marryVideo from 'src/assets/video/marry.mp4';
 import sermonVideo from 'src/assets/video/sermon.mp4';
+import adminProjectVideo from 'src/assets/video/admin-project.mp4';
+import pigeonLifeVideo from 'src/assets/video/pigeon-life.mp4';
 import sermonPdf from '/download/prompt.pdf';
 import alarmImg from 'src/assets/images/alarm.png'
 
@@ -406,7 +408,7 @@ export const viewData = [
     //프로젝트 기록 장
     {
         id: "project_4",
-        src: cineAiVideo,
+        src: adminProjectVideo,
         title: "프로젝트 기록 장",
         tagline: "개인 프로젝트 일정을 잡고, 기록하며 내용을 정리하는 개인용 관리자 웹앱",
         tagEx: "개인 프로젝트를 일정에 맞춰 기획, 기능명세, 이슈사항, 트러블 슈팅 등을 기록하며 작업 내용을 정리하는 개인프로젝트를 기록할 수 있는 웹앱입니다.",
@@ -491,7 +493,7 @@ export const viewData = [
     //비둘기 키우기
     {
         id: "project_5",
-        src: cineAiVideo,
+        src: pigeonLifeVideo,
         title: "비둘기 키우기",
         tagline: "비둘기를 키우는 힐링 게임",
         tagEx: "포만감, 기분, 청결도 상태가 실시간으로 바뀌며 사용자 상호작용 가능한 비둘기 키우기 게임입니다.",
