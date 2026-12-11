@@ -5,6 +5,8 @@ import cineAiThum from 'src/assets/images/cine-ai-thum_0.png';
 import marryThum from 'src/assets/images/merry-template-thum_0.png';
 import sermonThum from 'src/assets/images/sermon-thum_0.png';
 import portfolioThum from 'src/assets/images/portfolio-thum_0.png';
+import adminProjectThum from 'src/assets/images/admin-project-thum_0.png';
+import pigeonLifeThum from 'src/assets/images/pigeon-life-thum_0.png';
 import publThum_0 from 'src/assets/images/works-thum_0.png';
 import publThum_1 from 'src/assets/images/works-thum_1.png';
 import publThum_2 from 'src/assets/images/works-thum_2.png';
@@ -186,7 +188,7 @@ export const projectDatas = [
         id: "project_4",
         title: "project-admin",
         projectName: "프로젝트 기록 장",
-        img: portfolioThum,
+        img: adminProjectThum,
         ex: "개인 프로젝트를 기록하는 웹앱",
         list: ["Personal", "Front-end 100%", "Back-end 100%", "UI/UX 100%"],
         badges: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase(Auth/Postgres/Storage)", "opencode CLI", "skills/frontend-design", "Vercel"],
@@ -208,7 +210,7 @@ export const projectDatas = [
         id: "project_5",
         title: "pigeon-life",
         projectName: "비둘기 키우기",
-        img: portfolioThum,
+        img: pigeonLifeThum,
         ex: "비둘기 키우기 힐링 게임",
         list: ["Personal", "Front-end 100%"],
         badges: [
