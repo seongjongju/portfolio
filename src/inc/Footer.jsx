@@ -1,6 +1,6 @@
 import React from 'react';
 import styles from './styled/footer.module.css';
-import { footerLinks } from 'src/shared/data/staticData';
+import { footerLinks } from 'src/data/staticData';
 import { useLocation } from 'react-router-dom';
 
 const Footer = () => {

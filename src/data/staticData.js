@@ -5,6 +5,8 @@ import cineAiThum from 'src/assets/images/cine-ai-thum_0.png';
 import marryThum from 'src/assets/images/merry-template-thum_0.png';
 import sermonThum from 'src/assets/images/sermon-thum_0.png';
 import portfolioThum from 'src/assets/images/portfolio-thum_0.png';
+import adminProjectThum from 'src/assets/images/admin-project-thum_0.png';
+import pigeonLifeThum from 'src/assets/images/pigeon-life-thum_0.png';
 import publThum_0 from 'src/assets/images/works-thum_0.png';
 import publThum_1 from 'src/assets/images/works-thum_1.png';
 import publThum_2 from 'src/assets/images/works-thum_2.png';
@@ -95,6 +97,7 @@ export const certifications = [
 
 //project
 export const projectDatas = [
+    //커피 주문 웹앱
     {
         id: "project_0",
         title: "CoffeeOrderApp",
@@ -116,6 +119,8 @@ export const projectDatas = [
         admin: "https://jongju-coffee-order-app.vercel.app/admin/admin_login",
         git: "https://github.com/seongjongju/CoffeeOrder-app"
     },
+
+    //CineAI
     {
         id: "project_1",
         title: "CineAI",
@@ -135,6 +140,8 @@ export const projectDatas = [
         admin: "",
         git: "https://github.com/seongjongju/cine_ai"
     },
+
+    //모바일 청첩장 템플릿
     {
         id: "project_2",
         title: "marry-template",
@@ -154,6 +161,8 @@ export const projectDatas = [
         admin: "",
         git: "https://github.com/seongjongju/marry_template"
     },
+
+    //잔소리 피하기 게임
     {
         id: "project_3",
         title: "sermon-avoid-game",
@@ -173,24 +182,50 @@ export const projectDatas = [
         admin: "",
         git: "https://github.com/seongjongju/sermon_avoid_game"
     },
+
+    //프로젝트 기록 장
     {
         id: "project_4",
-        title: "portfolio",
-        projectName: "portfolio",
-        img: portfolioThum,
-        ex: "반응형 포트폴리오 페이지",
-        list: ["Personal", "Front-end 100%", "UI/UX 100%"],
-        badges: ["React ", "Vite", "gsap", "framer-motion","Vercel"],
+        title: "project-admin",
+        projectName: "프로젝트 기록 장",
+        img: adminProjectThum,
+        ex: "개인 프로젝트를 기록하는 웹앱",
+        list: ["Personal", "Front-end 100%", "Back-end 100%", "UI/UX 100%"],
+        badges: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase(Auth/Postgres/Storage)", "opencode CLI", "skills/frontend-design", "Vercel"],
         texts: [
-            "인증 & 권한 관리: JWT 기반 사용자 인증(Auth) 로직 및 보안 세션 구현",
-            "Redux Toolkit 및 Redux Persist를 활용한 유저 상태 관리 및 로컬스토리지 동기화",
-            "Next.js API Routes와 MongoDB를 연동하여 효율적인 데이터 CRUD REST API 구축",
-            "Nicepay 결제 연동 및 웹훅(Webhook) 처리 로직 구현"
+            "이메일/비밀번호 로그인 (Supabase Auth)",
+            "프로젝트 등록/수정/삭제 (회사/개인, 상태, 기간, 메모, 링크, 종류)",
+            "스택 선택/추가 (대소문자 무시 중복 방지)",
+            "첨부 파일 업로드/다운로드/삭제 (Supabase Storage)",
+            "대시보드 달력 일정 관리",
         ],
-        view: "",
-        link: "",
+        view: "/projects/project_4",
+        link: "jongju-project.vercel.app/",
         admin: "",
-        git: ""
+        git: "https://github.com/seongjongju/project-admin"
+    },
+
+    //비둘기 키우기
+    {
+        id: "project_5",
+        title: "pigeon-life",
+        projectName: "비둘기 키우기",
+        img: pigeonLifeThum,
+        ex: "비둘기 키우기 힐링 게임",
+        list: ["Personal", "Front-end 100%"],
+        badges: [
+            "React ", "Vite", "opencode CLI", "TypeScript", "Phaser", "pixelArt", "Web Audio API",
+            "IndexedDB", "localStorage", "Web App Manifest", "Cloudflare Pages"
+        ],
+        texts: [
+            "indexedDB를 활용한 게임 상태(이름, 상태값, 배경, lastPlayedAt) 로컬 저장",
+            "Phaser를 2D 게임 캔버스, 씬, 스프라이트 애니메이션, 입력/트윈/타이머",
+            "Web Audio API를 활용한 BGM/효과음 코드 합성, 음소거/볼륨/백그라운드 일시중단",
+        ],
+        view: "/projects/project_5",
+        link: "https://pigeon-life.pages.dev/",
+        admin: "",
+        git: "https://github.com/seongjongju/pigeon-life"
     },
 ];
 

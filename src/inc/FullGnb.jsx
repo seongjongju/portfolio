@@ -1,7 +1,7 @@
 import React, { memo, useEffect, useState } from 'react';
 import styles from './styled/fullgnb.module.css';
 import Footer from './Footer';
-import { depths } from 'src/shared/data/staticData';
+import { depths } from 'src/data/staticData';
 import { Link } from 'react-router-dom';
 import { useGsap } from 'src/context/GsapContext';
 

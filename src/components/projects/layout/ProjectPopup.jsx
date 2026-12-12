@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import styles from 'src/assets/styled/projects.module.css';
 import { useGsap } from 'src/context/GsapContext';
-import { viewData } from 'src/shared/data/viewData';
+import { viewData } from 'src/data/viewData';
 import PdfViewer from '../UI/PdfViewer';
 
 const ProjectPopup = React.memo(({projectId, closePopup, popupActive}) => {
@@ -194,6 +194,27 @@ const ProjectPopup = React.memo(({projectId, closePopup, popupActive}) => {
                             <ul className={styles.badges}>
                                 {
                                     data?.techStack?.backend.map((badge) => (
+                                        <li
+                                            key={badge} 
+                                            className={styles.badge}
+                                        >
+                                            {badge}
+                                        </li>
+                                    ))
+                                }
+                            </ul>
+                        </>
+                    )
+                }
+
+                {
+                    data?.techStack?.agents !== undefined &&
+                    (
+                        <>
+                            <h4 className={styles.heading}>Agents</h4>
+                            <ul className={styles.badges}>
+                                {
+                                    data?.techStack?.agents.map((badge) => (
                                         <li
                                             key={badge} 
                                             className={styles.badge}

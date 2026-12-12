@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import styles from 'src/assets/styled/works.module.css';
 import { useGsap } from 'src/context/GsapContext';
-import { worksData } from 'src/shared/data/workViewData';
+import { worksData } from 'src/data/workViewData';
 
 const WorksPopup = React.memo(({
     popupActive,

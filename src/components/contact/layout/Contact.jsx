@@ -2,7 +2,7 @@ import React from 'react';
 import styles from 'src/assets/styled/contact.module.css';
 import ContactLink from '../UI/ContactLink';
 import useSectionRef from 'src/hooks/useSectionRef';
-import { footerLinks } from 'src/shared/data/staticData';
+import { footerLinks } from 'src/data/staticData';
 import useGsapAnimation from 'src/hooks/useGsapAnimation';
 
 const Contact = () => {

@@ -9,7 +9,7 @@ import { EffectFade, Navigation, Autoplay } from 'swiper/modules';
 import "swiper/swiper.css";
 import 'swiper/css/effect-fade';
 import 'swiper/css/navigation';
-import { projectDatas } from 'src/shared/data/staticData';
+import { projectDatas } from 'src/data/staticData';
 import ProjectPopup from './ProjectPopup';
 import { createPortal } from 'react-dom';
 import Dim from 'src/shared/components/UI/Dim';

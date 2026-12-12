@@ -2,7 +2,7 @@ import React from 'react';
 import styles from 'src/assets/styled/about.module.css';
 import useGsapAnimation from 'src/hooks/useGsapAnimation';
 import Subject from 'src/shared/components/UI/Subject';
-import { certifications } from 'src/shared/data/staticData';
+import { certifications } from 'src/data/staticData';
 
 const Certifications = () => {
     const {subjectRef} = useGsapAnimation();

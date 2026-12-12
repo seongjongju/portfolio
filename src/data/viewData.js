@@ -2,10 +2,13 @@ import coffeeOrderVideo from 'src/assets/video/coffeeOrder.mp4';
 import cineAiVideo from 'src/assets/video/cineAI.mp4';
 import marryVideo from 'src/assets/video/marry.mp4';
 import sermonVideo from 'src/assets/video/sermon.mp4';
+import adminProjectVideo from 'src/assets/video/admin-project.mp4';
+import pigeonLifeVideo from 'src/assets/video/pigeon-life.mp4';
 import sermonPdf from '/download/prompt.pdf';
 import alarmImg from 'src/assets/images/alarm.png'
 
 export const viewData = [
+    //커피 주문 웹앱
     {
         id: "project_0",
         src: coffeeOrderVideo,
@@ -160,6 +163,8 @@ export const viewData = [
             ],
         },
     },
+
+    //CineAI
     {
         id: "project_1",
         src: cineAiVideo,
@@ -261,6 +266,8 @@ export const viewData = [
             "무료 티어 API RPM/RPD 트래픽 제한",
         ],
     },
+
+    //모바일 청첩장 템플릿
     {
         id: "project_2",
         src: marryVideo,
@@ -334,6 +341,8 @@ export const viewData = [
             ],
         },
     },
+
+    //잔소리 피하기 게임
     {
         id: "project_3",
         src: sermonVideo,
@@ -394,5 +403,156 @@ export const viewData = [
                 },
             ],
         },
+    },
+
+    //프로젝트 기록 장
+    {
+        id: "project_4",
+        src: adminProjectVideo,
+        title: "프로젝트 기록 장",
+        tagline: "개인 프로젝트 일정을 잡고, 기록하며 내용을 정리하는 개인용 관리자 웹앱",
+        tagEx: "개인 프로젝트를 일정에 맞춰 기획, 기능명세, 이슈사항, 트러블 슈팅 등을 기록하며 작업 내용을 정리하는 개인프로젝트를 기록할 수 있는 웹앱입니다.",
+        serviceUrl: "jongju-project.vercel.app/",
+        githubUrl: "https://github.com/seongjongju/project-admin",
+        role: "기획부터 배포까지 단독 수행",
+        techStack: {
+            frontend: ["Next.js", "TypeScript", "Tailwind CSS"],
+            backend: ["Supabase(Auth/Postgres/Storage)"],
+            agents: ["opencode CLI", "skills/frontend-design",],
+            CloudServices: ["Vercel"]
+        },
+        features: {
+            core: [
+                "이메일/비밀번호 로그인 (Supabase Auth)",
+                "프로젝트 등록/수정/삭제 (상태, 기간, 메모, 링크, 종류)",
+                "스택 선택/추가 (대소문자 무시 중복 방지)",
+                "첨부 파일 업로드/다운로드/삭제 (Supabase Storage)",
+                "대시보드 달력 일정 관리",
+                "프로젝트 상세의 트러블슈팅/배운점 기록",
+                "시작날짜, 끝날짜 알림 기능",
+            ],
+        },
+        keyDecisions: [
+                {
+                    title: "프로젝트 상태와 일정 상태를 분리한 데이터 구조",
+                    description:
+                        "하나의 프로젝트 안에 여러 개의 일정(기간)이 존재하는데, 프로젝트 전체의 진행 상태와 각 일정의 진행 상태는 서로 다른 개념이었습니다. 날짜만으로 상태를 자동 계산하면 일정이 밀리거나 앞당겨진 실제 상황을 반영하지 못해, 상태(진행예정/진행중/완료)를 날짜로 계산하지 않고 사용자가 직접 선택하도록 설계했습니다. 프로젝트 상태는 프로젝트명 옆 뱃지로, 일정 상태는 타임라인 바에서 각각 관리해 두 정보가 섞이지 않도록 했습니다.",
+                },
+                {
+                    title: "기술 스택 재사용 구조와 삭제 시 사용중 확인",
+                    description:
+                        "프로젝트마다 기술 스택을 직접 타이핑하면 'React'와 'react'처럼 표기가 달라져 같은 스택이 여러 개로 쪼개질 수 있습니다. 이를 막기 위해 스택은 최초 등록 시에만 저장하고, 이후 프로젝트에서는 저장된 목록을 셀렉트 박스로 선택하도록 설계했습니다. 또한 스택을 삭제할 때 다른 프로젝트에서 사용 중이면 '사용중' 메세지를 띄워 삭제를 막아, 이미 기록된 프로젝트의 스택 정보가 사라지거나 어긋나는 일이 없도록 했습니다.",
+                },
+                {
+                    title: "RPC 기반 일괄 저장으로 여러 테이블 데이터 동기화",
+                    description:
+                        "프로젝트 하나를 저장할 때 프로젝트 본문, 스택, 트러블슈팅, 배운점 등 여러 테이블이 함께 바뀌어야 했습니다. 클라이언트에서 테이블마다 요청을 나누면 중간에 실패했을 때 데이터가 어긋날 수 있어, Supabase RPC(save_project, save_project_records)로 묶어서 한 번에 처리하도록 설계했습니다.",
+                },
+        ],
+        troubleshooting: [
+                {
+                    problem: "AI 모델 교체 시 작업 맥락이 끊기는 문제",
+                    situation: "OpenCode의 토큰이 소진되어 중간에 다른 모델로 바꿔야 하는 경우가 있었는데, 새 모델은 이전까지의 작업 내용과 결정 사항을 알지 못해 이미 정한 방향과 다르게 작업할 위험이 있었습니다.",
+                    cause: "에이전트는 대화가 바뀌면 이전 맥락을 이어받지 못하고, 프로젝트 안에 작업 이력이 남아 있지 않았기 때문입니다.",
+                    solution:
+                        "프로젝트에 WORK_LOG.md(작업 기록 파일)를 두고 단계마다 작업 내용과 결정 사항을 기록하게 했습니다. 모델이 바뀌면 새 모델이 먼저 이 파일을 읽고 이어서 작업하도록 해 어떤 모델이 맡아도 일관된 방향을 유지했습니다.",
+                },
+                {
+                    problem: "완료된 일정까지 알림이 발송되는 문제",
+                    situation: "시작날짜·끝날짜 알림 기능에서 이미 완료 처리한 일정에도 알림이 오는 문제가 있었습니다.",
+                    cause: "OpenCode로 코드를 점검해 보니 알림이 프로젝트 단위로 동작하면서 완료된 '프로젝트'만 제외하고 있어, 완료 상태의 '일정'은 걸러지지 않았습니다.",
+                    solution:
+                        "알림 대상을 프로젝트 단위에서 일정 단위로 바꾸고, 완료 상태의 일정은 알림에서 제외하도록 수정했습니다.",
+                },
+                {
+                    problem: "달력에서 상태 색상이 비슷해 구분이 안 되는 문제",
+                    situation: "메인 달력에서 진행예정·진행중·완료 마크의 색이 비슷해 한눈에 상태를 구분하기 어려웠습니다.",
+                    cause: "상태별 색상을 정할 때 명도와 색상 차이가 충분하지 않았고, 화면마다 상태 표시 방식도 제각각이었습니다.",
+                    solution:
+                        "완료는 빨강, 진행예정은 회색으로 바꿔 대비를 키우고, 이 색상 기준을 목록·일정표 등 다른 화면의 상태 표시에도 동일하게 적용해 통일했습니다.",
+                },
+        ],
+        retrospective: {
+            KeyTakeaways: [
+                {
+                    take: "AI 에이전트(OpenCode)와 협업하는 작업 방식 설계",
+                    keyAways: "토큰 소진으로 모델이 바뀌어도 작업이 끊기지 않도록 WORK_LOG.md에 작업 내용과 결정 사항을 기록하고, 새 모델이 먼저 읽고 이어가도록 했습니다. 기능을 한 번에 요청하지 않고 단계별로 나눠 지시하고 결과를 직접 확인하며 방향을 수정하는 방식으로, 에이전트에게 맥락을 전달하고 결과를 검수하는 법을 익혔습니다."
+                },
+                {
+                    take: "요구사항 정리와 AI 결과물 검수",
+                    keyAways: "기능을 한 번에 요청하지 않고 단계별로 나눠 지시했고, 결과를 직접 써 보며 마음에 들지 않으면 방향을 수정했습니다. 회원가입 화면은 만들지 않고 계정을 직접 생성하기로 하는 등 범위를 스스로 정했고, 다른 사용자에게는 본인 계정이 아닌 별도 테스트 계정과 샘플 데이터를 공개하는 방식으로 데이터 공개 범위를 결정했습니다. 무엇을 만들지 정하고 결과를 검수하는 것이 AI와 협업하는 개발자의 핵심 역할임을 배웠습니다."
+                },
+                {
+                    take: "상태 구분과 일관된 UI 기준 설계",
+                    keyAways: "프로젝트 상태와 일정 상태를 분리하고, 상태별 색상(완료 빨강, 진행예정 회색)을 모든 화면에 통일해 적용했습니다. 사용자가 한눈에 상태를 구분하게 하려면 데이터 구조뿐 아니라 화면 전체에 일관된 표시 기준이 필요하다는 점을 배웠습니다."
+                },
+            ],
+        },
+    },
+
+    //비둘기 키우기
+    {
+        id: "project_5",
+        src: pigeonLifeVideo,
+        title: "비둘기 키우기",
+        tagline: "비둘기를 키우는 힐링 게임",
+        tagEx: "포만감, 기분, 청결도 상태가 실시간으로 바뀌며 사용자 상호작용 가능한 비둘기 키우기 게임입니다.",
+        serviceUrl: "https://pigeon-life.pages.dev/",
+        githubUrl: "https://github.com/seongjongju/pigeon-life",
+        role: "기획부터 배포까지 단독 수행",
+        techStack: {
+            frontend: ["React ", "Vite", "opencode CLI", "TypeScript", "Phaser", "pixelArt", "Web Audio API",
+            "IndexedDB", "localStorage", "Web App Manifest",],
+            agents: ["opencode CLI"],
+            CloudServices: ["Cloudflare Pages"]
+        },
+        features: {
+            core: [
+                "실시간 비둘기 상태 변경",
+                "사용자 상호 작용",
+                "IndexedDB와 로컬스토리지를 활용한 데이터 저장",
+                "픽셀 아트 및 애니메이션",
+                "BGM/효과음 코드 합성",
+            ],
+        },
+        keyDecisions: [
+            {
+                title: "Phaser 3 기반 2D 게임 렌더링 및 캐릭터 상태 구현",
+                description:
+                    "단순한 이미지 표시가 아닌, 비둘기의 상태와 사용자 상호작용에 따라 캐릭터가 자연스럽게 반응하도록 Phaser 3 기반의 2D 게임 환경을 구성했습니다. Scene과 Sprite Animation을 활용해 캐릭터의 움직임을 구현하고, Tween과 Timer를 통해 이동 및 행동의 흐름을 제어했습니다. 또한 픽셀 아트 에셋과 pixelArt, roundPixels 렌더링 옵션을 적용해 픽셀 이미지의 선명도를 유지하면서 게임 특유의 시각적 일관성을 확보했습니다.",
+            },
+            {
+                title: "브라우저 저장소를 활용한 게임 상태 영속성 구현",
+                description:
+                    "별도의 백엔드와 데이터베이스 없이 사용자의 게임 진행 상태를 유지하기 위해 IndexedDB와 localStorage를 목적에 따라 분리해 활용했습니다. IndexedDB에는 비둘기의 이름, 상태값, 배경, 마지막 플레이 시각 등 게임 데이터를 저장하고, localStorage에는 사운드 설정과 재접속 여부 등 간단한 환경설정을 저장하도록 설계했습니다. 추가로 Page Visibility 및 페이지 생명주기 이벤트를 활용해 백그라운드 전환 시 게임 데이터를 저장하고 오디오를 일시 중단하도록 처리하여 재접속 시에도 자연스럽게 게임을 이어갈 수 있도록 구현했습니다.",
+            },
+        ],
+        troubleshooting: [
+            {
+                problem: "최초 진입 시 스플래시 화면 로딩 중단",
+                situation: "애플리케이션 최초 진입 시 스플래시 화면의 로딩 프로그레스바가 동작하지 않고 메인 화면으로 전환되지 않는 현상이 발생했습니다. 페이지를 새로고침하면 정상적으로 작동했습니다.",
+                cause: "IndexedDB 초기화 및 데이터 로딩 과정에서 최초 진입 시 데이터 처리 흐름이 정상적으로 진행되지 않는 문제가 발생한 것으로 추정됩니다. 초기 데이터가 존재한다는 전제에 의존하는 로딩 처리로 인해 초기화 과정이 완료되지 않을 가능성이 있었습니다.",
+                solution:
+                    "스플래시 화면 진입 후 4초가 지나면 데이터 로딩 완료 여부와 관계없이 메인 화면으로 자동 전환되도록 타임아웃 로직을 추가했습니다. 이를 통해 데이터 로딩 지연이나 초기화 실패 상황에서도 스플래시 화면이 무한정 유지되지 않도록 개선했습니다.",
+            },
+            {
+                problem: "백그라운드 전환 후 BGM 및 효과음 재생 지속",
+                situation: "게임을 실행한 상태에서 브라우저 탭을 전환하거나 애플리케이션을 백그라운드로 전환해도 BGM과 효과음이 계속 재생되는 현상이 발생했습니다.",
+                cause: "Web Audio API의 AudioContext를 최초 사용자 입력 이후 활성화한 상태로 유지하고 있었으며, setInterval 기반 BGM 스케줄러에도 페이지 가시성 변화에 따른 제어 로직이 없었습니다. 이로 인해 탭이 숨겨진 상태에서도 오디오 처리와 음표 예약이 계속 진행될 수 있었습니다.",
+                solution:
+                    "document의 visibilitychange 이벤트를 활용해 페이지 상태에 따른 오디오 제어 로직을 추가했습니다. 백그라운드 전환 시 AudioContext를 suspend()로 일시 중단하고, 복귀 시 기존에 잠금 해제된 경우에만 resume()을 호출하도록 구현했습니다. 또한 복귀 시 다음 음표 예약 시점을 현재 시간 기준으로 재설정해 밀린 음표가 한꺼번에 재생되는 현상을 방지하고, 기존 음소거 및 볼륨 설정을 복원하도록 개선했습니다. 오디오 재개에 실패한 경우 다음 사용자 입력에서 다시 복구할 수 있도록 예외 대응 로직도 보완했습니다.",
+            },
+        ],
+        retrospective: {
+            KeyTakeaways: [
+                {
+                    take: "IndexedDB를 활용한 클라이언트 데이터 저장 및 관리 방식 이해",
+                    keyAways: "브라우저에 내장된 비동기 NoSQL 데이터베이스인 IndexedDB의 동작 원리와 데이터 관리 방식을 익혔습니다. localStorage와 달리 JavaScript 객체와 같은 구조화 데이터를 직접 저장할 수 있고, 트랜잭션 기반으로 데이터를 처리한다는 특징을 이해했습니다. 실제 프로젝트에서는 비둘기의 이름, 상태값, 배경, 마지막 플레이 시각 등 게임 진행 데이터를 IndexedDB에 저장하여 별도의 백엔드 없이도 사용자별 게임 상태가 유지되도록 구현했습니다. 이를 통해 브라우저 저장소의 특성과 데이터 규모 및 용도에 따른 적절한 저장 방식의 선택 기준을 배웠습니다."
+                },
+            ],
+        },
+        constraints: [
+            "사용 브라우저 쿠키 삭제 시 데이터가 소멸 됩니다.",
+        ],
     },
 ];

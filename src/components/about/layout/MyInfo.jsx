@@ -1,7 +1,7 @@
 import React from 'react';
 import styles from 'src/assets/styled/about.module.css';
 import useGsapAnimation from 'src/hooks/useGsapAnimation';
-import { footerLinks } from 'src/shared/data/staticData';
+import { footerLinks } from 'src/data/staticData';
 
 const MyInfo = () => {
     const {aboutRef} = useGsapAnimation();
