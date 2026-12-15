@@ -412,7 +412,7 @@ export const viewData = [
         title: "프로젝트 기록 장",
         tagline: "개인 프로젝트 일정을 잡고, 기록하며 내용을 정리하는 개인용 관리자 웹앱",
         tagEx: "개인 프로젝트를 일정에 맞춰 기획, 기능명세, 이슈사항, 트러블 슈팅 등을 기록하며 작업 내용을 정리하는 개인프로젝트를 기록할 수 있는 웹앱입니다.",
-        serviceUrl: "jongju-project.vercel.app/",
+        serviceUrl: "https://jongju-project.vercel.app/",
         githubUrl: "https://github.com/seongjongju/project-admin",
         role: "기획부터 배포까지 단독 수행",
         techStack: {
