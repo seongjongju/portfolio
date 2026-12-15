@@ -167,6 +167,20 @@ const ProjectPopup = React.memo(({projectId, closePopup, popupActive}) => {
                         </>
                     )
                 }
+
+                {
+                    //프로젝트 기록 장에서만 노출
+                    projectId === "project_4" &&
+                    (
+                        <>
+                            <h4 className={styles.heading}>테스트 계정</h4>
+                            <p className={styles.ex}>
+                                ID: demo@example.com<br />
+                                PW: demo123
+                            </p>
+                        </>
+                    )
+                }
             </div>
             {/* 개요 */}
 
