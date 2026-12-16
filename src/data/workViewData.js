@@ -12,13 +12,15 @@ export const worksData = [
         workPeriod: "4일",
         workScope: "국문·영문 메인 페이지 / 공지사항, 제품문의 페이지를 제외한 서브 페이지",
         link: "https://dsinnochem.com/layout/kor/home.php?go=main",
-        stacks: ["HTML5", "CSS3", "JavaScript ES6", "Swiper", "gsap"],
+        stacks: ["HTML5", "CSS3", "JavaScript ES6", "Swiper", "GSAP", 'Lenis'],
         responsibilities: [
             "Figma 디자인 시안을 기반으로 국문·영문 웹 페이지 HTML 마크업 및 CSS 구현",
-            "NB 및 Overlay 메뉴, 탭 메뉴 등 주요 UI 구현",
+            "GNB 및 Overlay 메뉴, 탭 메뉴 등 주요 UI 구현",
             "PC·Tablet·Mobile 환경에 대응하는 반응형 레이아웃 제작",
             "JavaScript ES6를 활용한 사용자 인터랙션 구현",
-            "Swiper를 활용한 슬라이드 기능 및 GSAP 기반 스크롤 애니메이션 구현",
+            "Swiper 슬라이드 기능 구현",
+            "GSAP 기반 인터랙티브 애니메이션 구현",
+            "Lenis 및 GSAP ScrollTrigger를 활용한 스크롤 기반 인터랙션 구현",
         ],
     },
     {
@@ -29,14 +31,15 @@ export const worksData = [
         workPeriod: "4일",
         workScope: "메인 페이지 / 독서실 소개 > 경영공시, 커뮤니티 메뉴 전체를 제외한 서브 페이지",
         link: "https://sygo1318.or.kr/layout/res/home.php?go=main",
-        stacks: ["HTML5", "CSS3", "JavaScript ES6", "Swiper", "Splide", "GSAP"],
+        stacks: ["HTML5", "CSS3", "JavaScript ES6", "Swiper", "Splide", "GSAP", 'Lenis'],
         responsibilities: [
             "Figma 디자인 시안을 기반으로 HTML 마크업 및 CSS 구현",
             "GNB, Overlay 메뉴 및 탭 메뉴 구현",
             "PC·Tablet·Mobile 환경에 대응하는 반응형 레이아웃 제작",
             "JavaScript ES6를 활용한 사용자 인터랙션 구현",
             "Swiper 슬라이드 및 Splide Auto Scroll 기능 구현",
-            "GSAP 기반 인터랙티브 애니메이션 구현"
+            "GSAP 기반 인터랙티브 애니메이션 구현",
+            "Lenis 및 GSAP ScrollTrigger를 활용한 스크롤 기반 인터랙션 구현",
         ],
     },
     {
@@ -61,7 +64,7 @@ export const worksData = [
         id: "publ_3",
         title: "우동단",
         img: publThum_3,
-        summary: "Figma 디자인을 기반으로 구현한 기업 홍보용 반응형 메인 페이지입니다.",
+        summary: "Figma 디자인을 기반으로 구현한 프랜차이즈 반응형 랜딩 페이지입니다.",
         workPeriod: "4일",
         workScope: "메인 페이지 전체",
         link: "https://udondancp.com/layout/res/home.php?go=main",
@@ -72,7 +75,8 @@ export const worksData = [
             "PC·Tablet·Mobile 환경에 대응하는 반응형 레이아웃 제작",
             "JavaScript ES6를 활용한 사용자 인터랙션 구현",
             "Swiper, Slick 슬라이드 및 Splide Auto Scroll 기능 구현",
-            "GSAP 기반 인터랙티브 애니메이션 구현"
+            "GSAP 기반 인터랙티브 애니메이션 구현",
+            "하단 고정 창업문의 floating바 구현"
         ],
     },
 ];
