@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import styles from 'src/assets/styled/works.module.css';
-import WorksPopup from '../layout/WorksPopup';
+import WorksPopup from './WorksPopup';
 import Dim from 'src/shared/components/UI/Dim';
 import { createPortal } from 'react-dom';
 
@@ -31,7 +31,7 @@ const Publishing = ({id, img, year, company}) => {
                 </figure>
                 <div className={styles.info}>
                     <p className={styles.year}>{year}</p>
-                    <h5 className={styles.company}>{company}</h5>
+                    <p className={styles.company}>{company}</p>
                 </div>
                 <svg 
                     xmlns="http://www.w3.org/2000/svg" 
@@ -55,15 +55,13 @@ const Publishing = ({id, img, year, company}) => {
                             closePopup={handleClickClose}
                             popupActive={popupActive}
                         />
-                         <WorksPopup 
+                        <WorksPopup 
                             popupActive={popupActive}
                             worksId={worksId}
                             closePopup={handleClickClose}
                         />
                     </>
-                )
-                ,
-                document.body
+                ),document.body
             )}     
         </>
     );

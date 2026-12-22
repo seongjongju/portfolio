@@ -2,13 +2,13 @@ import React from 'react';
 
 const Subject = ({subject, ref}) => {
     return (
-        <h5 
+        <h3 
             className='subject'
             ref={ref}
         >
             {subject}
             <div className='subject__ball'></div>
-        </h5>
+        </h3>
     );
 };
 

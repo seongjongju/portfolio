@@ -23,17 +23,17 @@ const Contact = () => {
 
                 <div className={styles.layout} ref={liaisonRef}>
                     <div className={styles.contact}>
-                        <h5 className={styles.subject}>EMAIL</h5>
+                        <h3 className={styles.subject}>EMAIL</h3>
                         <a href="mailto:sjj990480@gmail.com" className={`${styles.email} email`}>
                             sjj990480@gmail.com
                         </a>
 
-                        <h5 className={styles.subject}>TEL</h5>
+                        <h3 className={styles.subject}>TEL</h3>
                         <a href='tel:010-8690-3363' className={`${styles.tel} tel`}>010-8690-3363</a>
                     </div>
                     {/* contact */}
                     <div className={`${styles.links} links`} ref={linksRef}>
-                        <h5 className={styles.subject}>CONNECT</h5>
+                        <h3 className={styles.subject}>CONNECT</h3>
                         <ContactLink 
                             link={footerLinks[0].link}
                             platform="GitHub"

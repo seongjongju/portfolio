@@ -13,9 +13,9 @@ const TakeClass = () => {
                 ref={subjectRef}
             />
             <div>
-                <h5 className={styles.year}>2025.01 ~ 2025.05</h5>
+                <h4 className={styles.year}>2025.01 ~ 2025.05</h4>
                 <div className={styles.detail}>
-                    <h6 className={styles.company}>슈퍼코딩</h6>
+                    <p className={styles.company}>슈퍼코딩</p>
                     <p className={styles.work}>풀스택 웹 개발 부트캠프 프론트엔드 파트 이수</p>
                     <ul className={styles.list}>
                         <li className={styles.list_text}>

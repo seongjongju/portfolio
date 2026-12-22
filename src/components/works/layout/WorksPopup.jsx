@@ -83,13 +83,13 @@ const WorksPopup = React.memo(({
                 <h2 className={styles.title}>{data.title}</h2>
                 <p className={styles.tagline}>{data.summary}</p>
                 
-                <h5 className={styles.heading}>작업기간 및 작업범위</h5>
+                <h3 className={styles.heading}>작업기간 및 작업범위</h3>
                 <p className={styles.tagline}>
                     {data.workPeriod}<br />
                     <span>{data.workScope}</span>
                 </p>
 
-                <h5 className={styles.heading}>URL</h5>
+                <h3 className={styles.heading}>URL</h3>
                 <p className={styles.url_text}>
                     <a href={data.link} target='_blank'>{data.link}</a>
                 </p>

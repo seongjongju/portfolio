@@ -1,9 +1,11 @@
 import React from 'react';
 import styles from 'src/assets/styled/works.module.css';
 import Title from 'src/shared/components/UI/Title';
-import Publishing from '../UI/Publishing';
+import Publishing from './Publishing';
 import { publishingData } from 'src/data/staticData';
 import useGsapAnimation from 'src/hooks/useGsapAnimation';
+import Subject from 'src/shared/components/UI/Subject';
+import Case from './Case';
 
 const Works = () => {
     const id = "works"
@@ -20,6 +22,7 @@ const Works = () => {
                     title="Works"
                     ref={titleRef}
                 />
+
                 <p className={`${styles.ex} works-ex`}>
                     <span>
                         실제 웹 환경에서 쌓은 퍼블리싱 경험 <br />
@@ -27,21 +30,34 @@ const Works = () => {
                     </span>
                 </p>
 
-                <div 
-                    className={`${styles.Publishings} publishings`}
-                    ref={publRef}
-                >
-                    {
-                        publishingData?.map((publ) => (
-                            <Publishing 
-                                key={publ?.id}
-                                id={publ?.id}
-                                img={publ?.img}
-                                year={publ?.year}
-                                company={publ?.company}
-                            />
-                        ))
-                    }
+                <div className={styles.works_group}>
+                    <Subject
+                        subject="PUBLISHING"
+                    />
+
+                    <div 
+                        className={`${styles.Publishings} publishings`}
+                        ref={publRef}
+                    >
+                        {
+                            publishingData?.map((publ) => (
+                                <Publishing 
+                                    key={publ?.id}
+                                    id={publ?.id}
+                                    img={publ?.img}
+                                    year={publ?.year}
+                                    company={publ?.company}
+                                />
+                            ))
+                        }
+                    </div>
+                </div>
+
+                <div className={styles.works_group}>
+                    <Subject
+                        subject="CASE STUDIES"
+                    />
+                    <Case />
                 </div>
             </nav>
         </section>

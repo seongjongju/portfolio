@@ -11,6 +11,7 @@ import publThum_0 from 'src/assets/images/works-thum_0.png';
 import publThum_1 from 'src/assets/images/works-thum_1.png';
 import publThum_2 from 'src/assets/images/works-thum_2.png';
 import publThum_3 from 'src/assets/images/works-thum_3.png';
+import publThum_4 from 'src/assets/images/works-thum_4.png';
 import resume from '/download/resume.pdf';
 
 //gnb
@@ -233,27 +234,34 @@ export const projectDatas = [
 export const publishingData = [
     {
         id: "publ_0",
+        img: publThum_4,
+        year: "2026",
+        company: "Kss코퍼레이션",
+        link: "https://eng.ksscorp.kr/layout/eng/home.php",
+    },
+    {
+        id: "publ_1",
         img: publThum_0,
         year: "2026",
         company: "대성이노켐",
         link: "https://dsinnochem.com/layout/kor/home.php?go=main",
     },
     {
-        id: "publ_1",
+        id: "publ_2",
         img: publThum_1,
         year: "2026",
         company: "구립신림청소년 독서실",
         link: "https://sygo1318.or.kr/layout/res/home.php?go=main",
     },
     {
-        id: "publ_2",
+        id: "publ_3",
         img: publThum_2,
         year: "2025",
         company: "본토푸드",
         link: "https://bontolab.com/",
     },
     {
-        id: "publ_3",
+        id: "publ_4",
         img: publThum_3,
         year: "2025",
         company: "우동단",
