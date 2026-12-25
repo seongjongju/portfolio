@@ -20,8 +20,8 @@ export const caseDatas = [
     },
     {
         id: tabs[2],
-        beforeSrc: "/cases/before/html/라벨+인풋.html",
-        afterSrc: "/cases/after/html/라벨+인풋.html",
+        beforeSrc: "/cases/before/html/공용인풋.html",
+        afterSrc: "/cases/after/html/공용인풋.html",
     },
     {
         id: tabs[3],

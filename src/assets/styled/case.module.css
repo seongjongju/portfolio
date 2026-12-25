@@ -146,24 +146,21 @@
 
 /*** 다크모드 ***/
 :global(.is-dark) {
-    & .info_btns li:first-child .link {
-        color: #f8f7f4;
-        border: 1px solid #f8f7f4;
+    .tabbtn {
+        color: #fff;
 
-        &:hover {
-            background: #f8f7f4;
-            color: #0B0F19;
+        &::after {
+            background-color: #fff;
         }
-    } 
+    }
 
-    & .info_btns li:last-child .link {
-        color: #f8f7f4;
-        border: 1px solid #f8f7f4;
+    .list_item {
+        border-color: #fff;
+    }
 
-        &:hover {
-            background: #a6bfff;
-            border-color: #a6bfff;
-            color: #0B0F19;
-        }
+    .title,
+    .list_title,
+    .desc {
+        color: #fff;
     }
 }
