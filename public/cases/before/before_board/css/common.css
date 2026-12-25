@@ -4,11 +4,6 @@
 /* font-family: "Noto Sans Korean", sans-serif; */
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap');
 
-/* Default Style */
-@import url("http://fonts.googleapis.com/earlyaccess/nanumgothic.css");/* font-family: "맑은고딕", "Malgun Gothic", "돋움", dotum, sans-serif; */
-@import url("http://cdn.jsdelivr.net/nanumsquare/1.0/nanumsquare.css");/* font-family: "나눔스퀘어", "NanumSquare" "돋움", ,dotum, sans-serif;  */
-
-
 /**/
 html, div, span, object, iframe, h1,h2,h3,h4,h5,h6,p,blockquote, pre,abbr,address,cite,code,del,dfn,em,img,
 ins,kbd,q,samp,small,strong, sub, sup, var, b,i,dl,dt,dd,dl,li,ul,fieldset,form,label,legend,table,caption,tbody,thead,tr,th,td,article,aside,details,figcaption,
