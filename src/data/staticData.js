@@ -4,7 +4,7 @@ import coffeeOrderThum from 'src/assets/images/coffeeOrder-app-thum_0.png';
 import cineAiThum from 'src/assets/images/cine-ai-thum_0.png';
 import marryThum from 'src/assets/images/merry-template-thum_0.png';
 import sermonThum from 'src/assets/images/sermon-thum_0.png';
-import portfolioThum from 'src/assets/images/portfolio-thum_0.png';
+import spaceVoyageThum from 'src/assets/images/space-voyage-thum_0.jpeg';
 import adminProjectThum from 'src/assets/images/admin-project-thum_0.png';
 import pigeonLifeThum from 'src/assets/images/pigeon-life-thum_0.png';
 import publThum_0 from 'src/assets/images/works-thum_0.png';
@@ -98,9 +98,40 @@ export const certifications = [
 
 //project
 export const projectDatas = [
-    //커피 주문 웹앱
+    //우주 항해
     {
         id: "project_0",
+        title: "SpaceVoyage",
+        projectName: "우주 항해",
+        img: spaceVoyageThum,
+        ex: "Three.js 활용 우주 탐사 사이트",
+        list: ["Personal", "Front-end 100%", "Back-end 100%", "UI/UX 100%"],
+        badges: [
+            "Codex", "manyfast AI", "Stitch AI",
+            "Next.js", "TypeScript", "Three.js", "GSAP",
+            "Cloudflare Workers", "OpenNext", "Auth.js",
+            "Google Cloud Platform", "Google OAuth 2.0",
+            "Google Search Console API", "Cloudflare Web Analytics"
+        ],
+        texts: [
+            "GSAP을 활용한 역방향 스크롤 및 우주 탐사 인터랙션 구현",
+            "Three.js 기반 천체 3D 관찰 기능과 좌표 기반 핫스폿 구현",
+            "실제 우주 탐사 역사와 천체 정보를 활용한 스토리텔링 콘텐츠 구성",
+            "탐사 진행 상태 저장 및 이어하기 기능 구현",
+            "Auth.js와 Google OAuth 2.0을 활용한 관리자 인증 및 접근 제어",
+            "Google Search Console API와 Cloudflare Web Analytics를 연동한 운영 통계 대시보드 구현",
+            "SEO를 고려한 메타데이터, 사이트맵 및 검색 색인 설정",
+            "OpenNext 기반 Cloudflare Workers 배포 및 커스텀 도메인 연결"
+        ],
+        view: "/projects/project_0",
+        link: "https://spacevoyage.kr/",
+        admin: "",
+        git: "Private Repository"
+    },
+
+    //커피 주문 웹앱
+    {
+        id: "project_1",
         title: "CoffeeOrderApp",
         projectName: "CoffeeOrderApp",
         img: coffeeOrderThum,
@@ -115,7 +146,7 @@ export const projectDatas = [
             "*Front 테스트 계정 ID: test1, PW: test123!",
             "*Admin 테스트 계정 ID: admin, PW: 1234",
         ],
-        view: "/projects/project_0",
+        view: "/projects/project_1",
         link: "https://jongju-coffee-order-app.vercel.app/",
         admin: "https://jongju-coffee-order-app.vercel.app/admin/admin_login",
         git: "https://github.com/seongjongju/CoffeeOrder-app"
@@ -123,7 +154,7 @@ export const projectDatas = [
 
     //CineAI
     {
-        id: "project_1",
+        id: "project_2",
         title: "CineAI",
         projectName: "CineAI",
         img: cineAiThum,
@@ -136,7 +167,7 @@ export const projectDatas = [
             "Next.js API Routes와 Supabase를 연동하여 효율적인 데이터 CRUD REST API 구축",
             "GEMINI API 연동을 통해 동적 QnA 구축"
         ],
-        view: "/projects/project_1",
+        view: "/projects/project_2",
         link: "https://cine-ai-murex.vercel.app",
         admin: "",
         git: "https://github.com/seongjongju/cine_ai"
@@ -144,7 +175,7 @@ export const projectDatas = [
 
     //모바일 청첩장 템플릿
     {
-        id: "project_2",
+        id: "project_3",
         title: "marry-template",
         projectName: "모바일 청첩장 템플릿",
         img: marryThum,
@@ -157,7 +188,7 @@ export const projectDatas = [
             "react-device-detect 기반 OS별 네이티브 공유 및 클립보드 분기 처리",
             "Cloudflare Pages 기반 배포를 통한 무제한 대역폭 인프라 구축 및 트래픽 안정성 확보"
         ],
-        view: "/projects/project_2",
+        view: "/projects/project_3",
         link: "https://marry-template.pages.dev/",
         admin: "",
         git: "https://github.com/seongjongju/marry_template"
@@ -165,7 +196,7 @@ export const projectDatas = [
 
     //잔소리 피하기 게임
     {
-        id: "project_3",
+        id: "project_4",
         title: "sermon-avoid-game",
         projectName: "잔소리 피하기 게임",
         img: sermonThum,
@@ -178,7 +209,7 @@ export const projectDatas = [
             "Next.js API Routes와 MongoDB를 연동하여 효율적인 데이터 CRUD REST API 구축",
             "Nicepay 결제 연동 및 웹훅(Webhook) 처리 로직 구현"
         ],
-        view: "/projects/project_3",
+        view: "/projects/project_4",
         link: "https://seongjongju.itch.io/sermon-avoid-game",
         admin: "",
         git: "https://github.com/seongjongju/sermon_avoid_game"
@@ -186,7 +217,7 @@ export const projectDatas = [
 
     //프로젝트 기록 장
     {
-        id: "project_4",
+        id: "project_5",
         title: "project-admin",
         projectName: "프로젝트 기록 장",
         img: adminProjectThum,
@@ -200,7 +231,7 @@ export const projectDatas = [
             "첨부 파일 업로드/다운로드/삭제 (Supabase Storage)",
             "대시보드 달력 일정 관리",
         ],
-        view: "/projects/project_4",
+        view: "/projects/project_5",
         link: "jongju-project.vercel.app/",
         admin: "",
         git: "https://github.com/seongjongju/project-admin"
@@ -208,7 +239,7 @@ export const projectDatas = [
 
     //비둘기 키우기
     {
-        id: "project_5",
+        id: "project_6",
         title: "pigeon-life",
         projectName: "비둘기 키우기",
         img: pigeonLifeThum,
@@ -223,7 +254,7 @@ export const projectDatas = [
             "Phaser를 2D 게임 캔버스, 씬, 스프라이트 애니메이션, 입력/트윈/타이머",
             "Web Audio API를 활용한 BGM/효과음 코드 합성, 음소거/볼륨/백그라운드 일시중단",
         ],
-        view: "/projects/project_5",
+        view: "/projects/project_6",
         link: "https://pigeon-life.pages.dev/",
         admin: "",
         git: "https://github.com/seongjongju/pigeon-life"

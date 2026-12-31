@@ -4,13 +4,156 @@ import marryVideo from 'src/assets/video/marry.mp4';
 import sermonVideo from 'src/assets/video/sermon.mp4';
 import adminProjectVideo from 'src/assets/video/admin-project.mp4';
 import pigeonLifeVideo from 'src/assets/video/pigeon-life.mp4';
+import spacevoyageVideo from 'src/assets/video/spacevoyage.mp4';
 import sermonPdf from '/download/prompt.pdf';
 import alarmImg from 'src/assets/images/alarm.png'
 
 export const viewData = [
-    //커피 주문 웹앱
+    //우주 항해
     {
         id: "project_0",
+        src: spacevoyageVideo,
+        title: "우주 항해",
+        tagline: "스크롤을 따라 우주를 탐사하고 천체를 3D로 관찰하는 인터랙티브 웹사이트",
+        tagEx: "스크롤을 통해 우주를 여행하며 천체의 특징과 탐사 역사를 알아볼 수 있는 인터랙티브 웹사이트입니다. GSAP을 활용한 역방향 스크롤과 Three.js 기반 3D 천체 관찰 기능을 구현해 몰입감 있는 탐사 경험을 제공하고자 했습니다. Google OAuth 기반 관리자 인증, 검색 노출 및 방문 통계 확인 기능을 구현했으며, 커스텀 도메인 연결부터 검색 색인 설정까지 실제 서비스 운영 환경을 고려하여 개발했습니다.",
+        serviceUrl: "https://spacevoyage.kr/",
+        role: "기획부터 배포까지 단독 수행",
+        techStack: {
+            frontend: [
+                "Next.js (App Router)", "React", "TypeScript",
+                "Three.js", "GSAP"
+            ],
+            backend: [
+                "Next.js Route Handlers", "Auth.js",
+                "Google OAuth 2.0", "Google Search Console API"
+            ],
+            CloudServices: [
+                "Cloudflare Workers", "OpenNext",
+                "Cloudflare Web Analytics", "Google Cloud Platform"
+            ],
+            agents: [
+                "Codex", "manyfast AI", "Stitch AI"
+            ]
+        },
+        features: {
+            core: [
+                "역방향 스크롤 기반 우주 탐사 및 이동 거리 표시",
+                "20개 천체의 특징과 탐사 역사 스토리텔링",
+                "3D 천체 회전·확대·축소 및 핫스폿 관찰",
+                "탐사 진행 상태 저장 및 이어하기",
+                "Google OAuth 기반 관리자 로그인 및 접근 제어",
+                "방문자 통계와 검색 노출·클릭 데이터 조회"
+            ],
+        },
+        keyDecisions: [
+            {
+                title: "역방향 스크롤 기반 탐사 구조",
+                description:
+                    "지구에서 출발해 우주로 향하는 여정을 자연스럽게 표현하기 위해 일반적인 웹사이트와 반대 방향으로 장면이 이동하도록 설계했습니다. GSAP을 활용해 스크롤 진행도에 따라 배경과 천체의 위치를 제어하고, 이동 거리 및 탐사 진행 정보를 연동했습니다.",
+            },
+            {
+                title: "2D 탐사와 3D 관찰 환경의 분리",
+                description:
+                    "전체 탐사 화면을 3D로 구성하기보다 일반 탐사는 2D로 표현하고, 천체를 자세히 관찰할 때 Three.js를 활용하는 방식을 선택했습니다. 렌더링 부담을 줄이면서도 천체의 회전, 확대·축소, 표면 관찰 등 사용자 상호작용을 제공하고자 했습니다.",
+            },
+            {
+                title: "좌표 기반 천체 핫스폿 구현",
+                description:
+                    "텍스처 이미지에 설명을 직접 삽입하는 대신 실제 천체의 위도와 경도를 기준으로 관찰 지점을 구성했습니다. 관찰 지점을 데이터로 관리하여 천체별 콘텐츠를 추가하거나 수정하기 쉽도록 설계했습니다.",
+            },
+            {
+                title: "관리자 전용 인증 및 서버 권한 검증",
+                description:
+                    "별도의 회원가입이나 사용자 DB가 필요하지 않은 서비스 특성을 고려해 Auth.js와 Google OAuth 2.0을 선택했습니다. 지정된 관리자 계정만 접근할 수 있도록 제한하고, 통계 API에서도 서버 측 인증을 검증하도록 구성했습니다.",
+            },
+            {
+                title: "외부 API 기반 운영 통계 설계",
+                description:
+                    "별도의 방문자 추적 시스템을 구축하는 대신 Cloudflare Web Analytics와 Google Search Console API를 연동했습니다. 방문 통계와 검색 노출 실적을 구분해 조회하고, API 인증 정보는 서버 환경변수에서 관리하도록 설계했습니다.",
+            },
+            {
+                title: "Cloudflare Workers 기반 서비스 운영",
+                description:
+                    "Next.js의 화면과 서버 기능을 하나의 서비스로 운영하기 위해 OpenNext를 활용한 Cloudflare Workers 배포 방식을 선택했습니다. 커스텀 도메인, HTTPS, 환경변수 및 검색 색인 설정까지 구성하여 실제 운영 가능한 웹 서비스로 구축했습니다.",
+            },
+        ],
+        troubleshooting: [
+            {
+                problem: "iPhone Safari에서 탐사 화면의 높이 및 배경 불일치",
+                situation: "Safari의 주소창과 하단 도구 막대가 나타나거나 사라질 때 탐사 화면의 높이와 배경 영역이 어긋나는 문제가 발생했습니다.",
+                cause: "브라우저의 가변적인 화면 높이와 스크롤 애니메이션의 이동 거리 계산 기준이 일치하지 않았습니다. 루트 배경색 전환도 Safari의 안전 영역 표시 문제에 영향을 줄 수 있었습니다.",
+                solution: "실제 표시 영역은 dvh, 천체 간격과 콘텐츠 크기는 svh를 기준으로 분리했습니다. GSAP의 이동 거리 계산을 조정하고 루트 배경색을 고정하여 iPhone Safari에서도 정상적으로 표시되도록 수정했습니다.",
+            },
+            {
+                problem: "운영 도메인 변경 후 Google OAuth 인증 실패",
+                situation: "임시 Workers 주소에서 실제 구매한 도메인으로 변경한 뒤 관리자 로그인 시 redirect_uri_mismatch 오류가 발생했습니다.",
+                cause: "Google OAuth에 등록한 콜백 주소와 실제 배포 버전의 AUTH_URL 값이 일치하지 않았습니다.",
+                solution: "운영 도메인의 콜백 주소를 Google Cloud Console에 등록하고 Cloudflare의 AUTH_URL을 변경했습니다. 변경된 환경변수가 적용된 Worker 버전을 배포하여 정상 로그인 흐름을 복구했습니다.",
+            },
+            {
+                problem: "Search Console API 조회 권한 연동 실패",
+                situation: "서비스 계정을 생성했으나 Search Console에서 해당 계정을 사용자로 추가하지 못해 검색 통계 조회를 진행할 수 없었습니다.",
+                cause: "서비스 계정에 Search Console 속성 조회 권한을 부여하는 단계에서 오류가 발생했습니다.",
+                solution: "사이트 소유자의 Google 계정을 활용하는 OAuth 2.0 방식으로 변경했습니다. 읽기 전용 권한과 Refresh Token을 사용하여 서버에서 Access Token을 갱신하고, OAuth 앱을 운영 상태로 전환하여 장기적인 통계 조회가 가능하도록 구성했습니다.",
+            },
+            {
+                problem: "Search Console 사이트맵 제출 시 XML 태그 누락 오류",
+                situation: "실제 도메인을 연결하고 사이트맵을 제출했으나 Google Search Console에서 XML 태그 누락 오류가 발생했습니다.",
+                cause: "런타임 환경변수와 빌드 환경변수가 분리되어 있어 사이트맵 생성 시 운영 주소와 색인 허용 설정이 제대로 반영되지 않았습니다.",
+                solution: "SITE_URL과 SITE_INDEXABLE을 Cloudflare 빌드 환경에도 설정하고 다시 배포했습니다. 운영 도메인을 기준으로 사이트맵이 생성되도록 구성하여 검색 색인 요청을 진행했습니다.",
+            },
+        ],
+        retrospective: {
+            regret: [
+                {
+                    sorrow: "모바일 실기기 테스트 부족",
+                    cause: "PC 브라우저에서 반응형을 확인했지만 실제 iPhone Safari에서는 주소창과 하단바 때문에 화면이 다르게 표시됐습니다. 브라우저의 반응형 테스트만으로는 확인하기 어려운 부분이 있어 실제 기기에서 미리 테스트하지 못한 점이 아쉬웠습니다."
+                },
+                {
+                    sorrow: "3D 천체 관찰 기능의 사전 검증 부족",
+                    cause: "천체별 위도와 경도 데이터를 수집했지만 일부 천체에서는 핫스폿이 표시되지 않았습니다. 데이터를 한꺼번에 적용하기 전에 천체 하나를 기준으로 좌표 계산과 표시 방식을 먼저 검증했으면 좋았을 것 같습니다."
+                },
+                {
+                    sorrow: "초기 기획 단계에서의 기능 선정",
+                    cause: "처음에는 탐사 중 퀴즈를 제공하려 했으나 실제 화면을 구현하고 보니 탐사 흐름을 끊는 기능이라고 판단했습니다. 결국 퀴즈를 제외하고 우주 탐사 역사에 관한 이야기로 변경했습니다."
+                },
+                {
+                    sorrow: "배포 및 외부 API 연동 경험 부족",
+                    cause: "도메인을 구매하고 관리자 인증과 통계 API를 연결하는 과정에서 환경변수와 인증 설정을 여러 번 수정했습니다. 각각의 설정이 어디에 사용되는지 먼저 이해하고 작업했다면 시간을 더 줄일 수 있었을 것 같습니다."
+                },
+                {
+                    sorrow: "테스트 환경 구성 부족",
+                    cause: "실제 서비스를 배포하고 나서야 운영 주소에 영향을 주지 않고 수정 사항을 확인할 별도의 테스트 환경이 필요하다는 것을 느꼈습니다. 개발 초기에 브랜치와 배포 환경을 분리하지 않은 점이 아쉽습니다."
+                },
+            ],
+            KeyTakeaways: [
+                {
+                    take: "에이전트 스킬 설치 및 활용",
+                    keyAways: "공식 문서를 참고해 npx 명령어로 에이전트 스킬을 설치하는 방법을 익혔습니다. Codex의 스킬 설치 경로와 적용 범위를 이해하고, 프로젝트에 필요한 스킬을 설치해 다른 작업에서도 활용할 수 있게 되었습니다."
+                },
+                {
+                    take: "Codex와 MCP 연동",
+                    keyAways: "Codex의 TOML 설정 파일에 MCP 서버 정보를 등록하는 방법을 배웠습니다. 이를 통해 Stitch에서 제작한 디자인 시안을 Codex와 연결하여 개발에 활용할 수 있었습니다."
+                },
+                {
+                    take: "프로젝트 기획부터 개발까지의 전체 과정 이해",
+                    keyAways: "PRD, 기능명세서, 유저플로우 작성부터 디자인과 기능 구현까지 전체 개발 과정을 경험했습니다. 초기 기획을 구체적으로 작성해 두니 디자인 시안을 제작하거나 개발 도중 기능을 수정할 때에도 방향을 잡기 수월했습니다."
+                },
+                {
+                    take: "Next.js의 Cloudflare Workers 배포 방식 이해",
+                    keyAways: "Next.js 프로젝트를 Cloudflare Workers에 배포하기 위해 OpenNext로 변환하는 과정이 필요하다는 것을 알게 되었습니다. 일반 Next.js 빌드와 Cloudflare 배포용 빌드의 차이도 배울 수 있었습니다."
+                },
+                {
+                    take: "실제 도메인 연결 및 검색 색인 설정 경험",
+                    keyAways: "도메인 구매부터 네임서버 변경, Cloudflare 연결, Google OAuth 인증 설정까지 직접 경험했습니다. 또한 Google Search Console에 사이트를 등록하고 사이트맵 검증과 색인 요청을 진행하면서 실제 웹사이트를 운영하기 위해 필요한 설정을 익혔습니다."
+                },
+            ],
+        },
+    },
+
+    //커피 주문 웹앱
+    {
+        id: "project_1",
         src: coffeeOrderVideo,
         title: "CoffeeOrderApp",
         tagline: "Next.js App Router와 API Routes 기반의 커피 주문 및 관리자 PWA",
@@ -166,7 +309,7 @@ export const viewData = [
 
     //CineAI
     {
-        id: "project_1",
+        id: "project_2",
         src: cineAiVideo,
         title: "CineAI",
         tagline: "Gemini 2.5 Flash 기반의 AI 대화형 맞춤형 영화 큐레이션 플랫폼",
@@ -269,7 +412,7 @@ export const viewData = [
 
     //모바일 청첩장 템플릿
     {
-        id: "project_2",
+        id: "project_3",
         src: marryVideo,
         title: "모바일 청첩장 템플릿",
         tagline: "실제 지인 청첩장으로 사용된 React기반 모바일 청첩장\n(개인정보 보호를 위해 미디어/상세 내용은 더미 데이터로 대체)",
@@ -344,7 +487,7 @@ export const viewData = [
 
     //잔소리 피하기 게임
     {
-        id: "project_3",
+        id: "project_4",
         src: sermonVideo,
         title: "잔소리 피하기 게임",
         tagline: "하늘에서 떨어지는 잔소리를 피하는 캐주얼 웹 게임 AI를 실제 작업 도구로 활용해 완성한 개인 프로젝트",
@@ -407,7 +550,7 @@ export const viewData = [
 
     //프로젝트 기록 장
     {
-        id: "project_4",
+        id: "project_5",
         src: adminProjectVideo,
         title: "프로젝트 기록 장",
         tagline: "개인 프로젝트 일정을 잡고, 기록하며 내용을 정리하는 개인용 관리자 웹앱",
@@ -492,7 +635,7 @@ export const viewData = [
 
     //비둘기 키우기
     {
-        id: "project_5",
+        id: "project_6",
         src: pigeonLifeVideo,
         title: "비둘기 키우기",
         tagline: "비둘기를 키우는 힐링 게임",

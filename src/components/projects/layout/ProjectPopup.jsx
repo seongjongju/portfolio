@@ -121,9 +121,14 @@ const ProjectPopup = React.memo(({projectId, closePopup, popupActive}) => {
                             </p>
                         )
                     }
-                    <p className={styles.url_text}>
-                        GitHub: <a href={data?.githubUrl} target='_blank'>{data?.githubUrl}</a>
-                    </p>
+                    {
+                        data?.githubUrl &&
+                        (
+                            <p className={styles.url_text}>
+                                GitHub: <a href={data?.githubUrl} target='_blank'>{data?.githubUrl}</a>
+                            </p>
+                        )
+                    }
                 </div>
                 
                 {
@@ -152,7 +157,7 @@ const ProjectPopup = React.memo(({projectId, closePopup, popupActive}) => {
                 
                 {
                     //CoffeeOrderApp에서만 노출
-                    projectId === "project_0" &&
+                    projectId === "project_1" &&
                     (
                         <>
                             <h4 className={styles.heading}>테스트 계정</h4>
@@ -170,7 +175,7 @@ const ProjectPopup = React.memo(({projectId, closePopup, popupActive}) => {
 
                 {
                     //프로젝트 기록 장에서만 노출
-                    projectId === "project_4" &&
+                    projectId === "project_5" &&
                     (
                         <>
                             <h4 className={styles.heading}>테스트 계정</h4>
